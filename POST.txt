@@ -1,0 +1,9 @@
+I would like to report a finite computational extension of Cairn Commons claim C-150 for Erdős Problem #647. Using a separate C++ implementation of its divisor-based sieve, the R107 run excludes the interval 1.25 × 10^22 < n ≤ 1.26 × 10^22. Of 277,500,277,500,278 multiples of 360360, 397,279,511 survive the filters through prime 199, and 5,048,686 survive through prime 1021. Exact divisor lower bounds and compositeness witnesses leave zero unresolved entries.
+
+The original source, logs and mathematical explanation are attached. A separate AI-assisted review reports reproducing the full run; its detailed artifacts are not yet included. Combining this result with C-150 gives a reported contiguous bound of 1.26 × 10^22, conditional on C-150. This is a finite computation, not a solution of the full problem, and I make no claim of world-record priority or formal verification.
+
+The research was directed by me, with ChatGPT used for implementation, computation, drafting and a separate AI-assisted review. I would welcome independent reproduction and mathematical scrutiny.
+
+Prior work: https://cairn-commons.com/claims/C-150
+
+Tomimizu Sota
