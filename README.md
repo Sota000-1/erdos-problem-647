@@ -1,156 +1,213 @@
-# Erdős Problem #647 — Computational Extension of the Exclusion Range
+# Erdős Problem #647 — Computational Exclusion up to 10²³
 
 **Author:** Tomimizu Sota  
-**Research version:** R107  
-**Date:** December 19, 2026  
-**Status:** Finite computational exclusion; AI-assisted independent reproduction reported.
+**Research collaborator:** Nakayama Michihiro  
+**Research versions:** R107 / R108 / R110  
+**Last updated:** December 20, 2026  
+**Status:** Finite computational exclusion with partial independent AI-assisted reproduction.
 
 ## 1. Overview
 
-This project investigates Erdős Problem #647 using mathematical analysis, computational number theory, and AI-assisted research.
+This project investigates Erdős Problem #647 using mathematical analysis, computational number theory, CPU and GPU computing, and AI-assisted research.
 
-The main result of R107 is a computational exclusion of the interval
+The latest reported computational extension covers
 
-$$
-1.25\times10^{22}<n\leq1.26\times10^{22}.
-$$
+$$1.25\times10^{22}<n\leq10^{23}.$$
 
-Combined with the previously reported result in Cairn Commons claim C-150, this conditionally extends the contiguous exclusion bound to
+Combined with the preceding computational result in Cairn Commons claim C-150, this conditionally extends the contiguous exclusion bound to
 
-$$
-24<n\leq1.26\times10^{22}.
-$$
+$$24<n\leq10^{23}.$$
+
+The reported upper endpoint is eight times that of C-150.
 
 This is a finite computational result, not a complete solution to Erdős Problem #647.
 
-## 2. Problem Statement
+## 2. Research Paper and Data
+
+**A Computational Extension of the Exclusion Range for Erdős Problem 647 to 10²³ Using CPU and GPU Sieve Methods**
+
+Tomimizu Sota, December 20, 2026.
+
+The preprint describes the mathematical exclusion criteria, computational algorithms, CPU and CUDA implementations, experimental results, independent checks, limitations, and reproduction procedures.
+
+- Zenodo — All versions: https://doi.org/10.5281/zenodo.25420356
+- Zenodo — Version 1 (R107): https://doi.org/10.5281/zenodo.25420357
+- GitHub: https://github.com/Sota000-1/erdos-problem-647
+
+## 3. Problem Statement
 
 Let $\tau(m)$ denote the number of positive divisors of the positive integer $m$.
 
 Erdős Problem #647 asks whether there exists an integer $n>24$ satisfying
 
-$$
-\max_{1\leq m<n}(m+\tau(m))\leq n+2.
-$$
+$$\max_{1\leq m<n}(m+\tau(m))\leq n+2.$$
 
-Equivalently, such an integer must satisfy
+Equivalently,
 
-$$
-\tau(n-k)\leq k+2
-$$
+$$\tau(n-k)\leq k+2$$
 
 for every integer $1\leq k<n$.
 
-To exclude a candidate $n$, it is sufficient to find a witness $k$ such that
+To exclude a candidate $n$, it is sufficient to find an integer $k$ satisfying
 
-$$
-\tau(n-k)\geq k+3.
-$$
+$$\tau(n-k)\geq k+3.$$
 
-## 3. Computational Results
+## 4. Computational Results
 
-| Stage | Remaining candidates |
-|---|---:|
-| Original search interval | 100,000,000,000,000,000,000 |
-| Multiples of 360360 | 277,500,277,500,278 |
-| Sieve through prime 199 | 397,279,511 |
-| Sieve through prime 1021 | 5,048,686 |
-| Unresolved candidates | **0** |
+### 4.1 Research Progress
 
-Reported execution time: **73.2161 seconds**.
+| Stage | Method | Upper endpoint |
+|---|---|---:|
+| C-150 (previous work) | CPU | $1.25\times10^{22}$ |
+| R107 | CPU | $1.26\times10^{22}$ |
+| R108 / R110 | CPU and CUDA | $1.00\times10^{23}$ |
 
-The final individual verification stage examined approximately $5.05\times10^{-14}$ of the integers in the original interval.
+### 4.2 Production Interval Partition
 
-## 4. Computational Method
+All endpoints below are expressed in units of $10^{19}$. Intervals are left-open and right-closed.
+
+| Stage | Method | Endpoints | Intervals |
+|---|---|---|---:|
+| R107 | CPU | 1250–1260 | 1 |
+| R108 | CPU | 1260–1310 | 5 |
+| R110 | CUDA + CPU | 1310–2000 | 69 |
+| R108 | CPU | 2000–10000 | 800 |
+| Total | CPU + GPU | 1250–10000 | 875 |
+
+### 4.3 Combined Computational Results
+
+| Quantity | R107 | R108/R110 | Combined |
+|---|---:|---:|---:|
+| Production intervals | 1 | 874 | 875 |
+| Input multiples of 360360 | 277,500,277,500,278 | 242,535,242,535,242,535 | 242,812,742,812,742,813 |
+| 64-position words | 8,013,917,391 | 7,004,163,799,734 | 7,012,177,717,125 |
+| Final-filter survivors | 5,048,686 | 4,409,870,102 | 4,414,918,788 |
+| Residual CHECK candidates | 0 | 44 | 44 |
+| Verified fallback certificates | 0 | 44 | 44 |
+| Reported unresolved candidates | 0 | 0 | 0 |
+
+All 44 residual candidates were excluded using explicit coprime-factor certificates.
+
+These figures summarize the reported production computations and do not imply that every production interval has been independently reproduced.
+
+## 5. Computational Method
 
 The implementation combines:
 
 - Necessary divisibility conditions.
 - Modular residue-class elimination.
+- Deterministic prime-based filtering.
 - Divisor-count lower bounds.
 - Bit-parallel sieving.
+- Fermat-compositeness witnesses.
+- Explicit coprime-factor certificates.
 - OpenMP parallelization.
 - GMP multiprecision arithmetic.
-- Deterministic compositeness witnesses for candidate exclusion.
+- NVIDIA CUDA acceleration.
 
-The mathematical justification and implementation details are provided in [REPORT.md](REPORT.md) and the original R107 research materials.
+The principal mathematical reductions build upon C-150. The present contribution focuses on extending the computational range, implementing GPU acceleration, and documenting reproducible computational evidence.
 
-## 5. Computational Complexity
+## 6. CPU and GPU Performance
 
-Let:
+A pilot comparison was conducted using an NVIDIA GeForce RTX 3060.
 
-- $N$ be the length of the search interval.
-- $X$ be its upper endpoint.
-- $C$ be the number of candidates reaching final verification.
+| Metric | CPU | CUDA |
+|---|---:|---:|
+| Scanner time | 25.0027 s | 7.72231 s |
+| Survivors through prime 199 | 397,231,293 | 397,231,293 |
+| Survivors through prime 1021 | 5,043,727 | 5,043,727 |
+| Residual CHECK candidates | 1 | 1 |
 
-With fixed sieve parameters and classical arithmetic assumptions, a preliminary conservative time-complexity estimate is
+The observed speedup was approximately **3.24×** for this pilot interval.
 
-$$
-T(N,X,C)=O(N+C\log^3X).
-$$
+Only the sieve is offloaded to the GPU. Arbitrary-precision individual verification and fallback certification remain on the CPU.
 
-Under a fixed-width arithmetic model, the search is linear in the interval length.
+This is a single-interval comparison, not a general performance guarantee.
 
-This complexity analysis has not yet undergone independent review.
+## 7. Computational Complexity
 
-## 6. Independent Verification
+For fixed sieve parameters, the worst-case sieve work grows linearly with the number of input indices.
 
-A separate AI-assisted review reported the following results:
+The overall computational cost also depends on the number of surviving candidates, multiprecision arithmetic, modular exponentiation, and fallback factorization.
+
+GPU acceleration and parallel execution reduce wall-clock time but do not change the underlying mathematical coverage or asymptotic work.
+
+A more detailed work and memory model is provided in Section 5.4 of the preprint.
+
+## 8. Independent Verification
+
+Separate AI-assisted reviews reported the following results:
 
 | Verification item | Reported status |
 |---|---|
-| Full reproduction of the original C++ computation | PASS |
+| Full replay of R107 | PASS |
+| Individual verification of all 5,048,686 R107 final candidates | PASS |
 | Necessary divisibility conditions | 39/39 PASS |
-| Remaining residue classes and distance lists | 2346/2346 PASS |
-| Alternative algorithm on a partial search interval | PASS |
-| Exclusion witnesses for all 5,048,686 final candidates | PASS |
-| Known difficult control candidates | PASS |
-| Search interval boundary conditions | PASS |
-| Combination with C-150 | CONDITIONAL PASS |
-| World-record priority | UNVERIFIED |
-| Lean formal verification | Not performed |
-| Human mathematical peer review | Pending |
+| Retained residue classes | 2,346/2,346 PASS |
+| Admitted lifted residues | 7,305,303 |
+| R108/R110 interval boundaries and adjacency | 874/874 PASS |
+| R108/R110 expected block counts | 874/874 PASS |
+| Residual exclusion certificates | 44/44 PASS |
+| Independent full-width R108/R110 CPU replays | 3/874 PASS |
+| Independent scalar slices | 3/3 PASS |
+| R108/R110 overall audit | CONDITIONAL PASS |
+| Full independent CUDA production reproduction | Not performed |
+| Complete Lean/kernel verification | Not performed |
+| World-record priority | Not established |
+| Independent human mathematical peer review | Pending |
 
-These statuses summarize the reported AI-assisted review. They do not constitute independent human peer review.
+The remaining 871 R108/R110 intervals have not been independently replayed in full.
 
-## 7. Repository Contents
+These checks are AI-assisted independent computational reviews and do not constitute human expert peer review.
 
-- [REPORT.md](REPORT.md) — English research report and mathematical justification.
-- [original/](original/) — Original R107 research materials and reproducibility archive.
-- [SHA256SUMS](SHA256SUMS) — Integrity checksums for the original materials.
-- [README_JA.txt](README_JA.txt) — Japanese documentation.
-- [POST.txt](POST.txt) — Research announcement draft.
+## 9. Reproducibility
 
-The original archive is retained to preserve the computational materials used in the reported verification.
+The CPU implementation uses C++17, OpenMP, and GMP. The GPU implementation uses NVIDIA CUDA.
 
-## 8. Reproducibility
+The research materials include original source code, execution logs, exclusion certificates, independent review materials, and SHA-256 integrity identifiers.
 
-The original computational implementation is written in C++ and uses GMP and OpenMP.
+For detailed reproduction commands, consult Appendix C of the preprint and the associated Zenodo archives.
 
-Researchers interested in reproducing the result should consult the original R107 archive, source code, execution logs, and research report.
+Use freshly compiled executables and fresh output directories when reproducing the computations.
 
-Independent reproduction and mathematical review are strongly encouraged.
+Do not invoke shutdown-enabled scripts.
 
-## 9. AI-Assisted Research Disclosure
+Archive integrity and certificate verification alone are not equivalent to a complete independent scanner reproduction.
 
-This research was directed by Tomimizu Sota.
+## 10. Research Contributions and AI Disclosure
 
-ChatGPT was extensively used for mathematical investigation, proof development, algorithm design, source-code implementation, computational experiments, documentation, and AI-assisted verification.
+**Tomimizu Sota**
 
-The use of AI is explicitly disclosed to ensure transparency regarding the research process.
+- Research direction and coordination.
+- Local computational experiments.
+- CPU and GPU reproduction experiments.
+- Research documentation and dissemination.
 
-All mathematical and computational claims should be evaluated on their reproducibility and correctness, independently of their method of generation.
+**Nakayama Michihiro**
 
-## 10. Limitations
+- Contribution of computing resources.
+- CPU-based computational exploration.
 
-- The result applies only to a finite interval.
+The collaborator's additional historical CPU run is acknowledged separately and is not counted among the independently verified production records because its logs are unavailable.
+
+**AI assistance**
+
+ChatGPT was extensively used for mathematical analysis, proof development, algorithm design, source-code implementation, computational experiments, documentation, and separate AI-assisted reviews.
+
+The mathematical and computational claims should be evaluated on their correctness and reproducibility, independently of their method of generation.
+
+## 11. Limitations
+
+- This is a finite computational result.
 - Erdős Problem #647 remains unresolved by this work.
-- The contiguous exclusion bound depends on the validity of C-150.
-- World-record priority has not been established.
+- The contiguous exclusion bound depends on the validity of C-150 and the correctness of the reported computations.
+- The full R108/R110 computation has not been independently reproduced.
+- GPU host-side validation cannot by itself establish that no candidate was omitted.
 - Complete formal verification has not been performed.
+- World-record priority is not claimed.
 - Independent human mathematical peer review remains pending.
 
-## 11. References
+## 12. References
 
 1. Erdős Problems, Problem #647.  
    https://www.erdosproblems.com/647
@@ -158,7 +215,13 @@ All mathematical and computational claims should be evaluated on their reproduci
 2. Cairn Commons, Claim C-150.  
    https://cairn-commons.com/claims/C-150
 
-## 12. Feedback
+3. I. Mian and S. Siddique, *A Kernel-Checked Exclusion Certificate for Erdős Problem 647*.  
+   https://arxiv.org/abs/2608.17880
+
+4. S. Tomimizu, *Extending the Computational Exclusion Range for Erdős Problem #647*, Zenodo.  
+   https://doi.org/10.5281/zenodo.25420356
+
+## 13. Feedback
 
 Mathematical corrections, independent implementations, reproduction reports, and constructive criticism are welcome through GitHub Issues.
 
@@ -166,4 +229,4 @@ Mathematical corrections, independent implementations, reproduction reports, and
 
 **Tomimizu Sota**
 
-December 19, 2026
+December 20, 2026
