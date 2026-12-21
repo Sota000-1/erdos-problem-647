@@ -174,6 +174,10 @@ Do not invoke shutdown-enabled scripts.
 
 Archive integrity and certificate verification alone are not equivalent to a complete independent scanner reproduction.
 
+### 9.1 R108/R110 public reproduction materials (21 December 2026)
+
+The [reproduction directory](reproducibility/README.md) now includes the CPU and CUDA sources, all 874 production interval log/certificate pairs, raw CUDA logs, the pilot, and a standalone archive checker. The public [Erdős Problem a Day review of submission 7ejnes](https://erdosproblemaday.com/submission/7ejnes) reports PARTIAL reproduction, including matching R107 and top interval 9990–10000. This is not full independent replay or human peer review.
+
 ## 10. Research Contributions and AI Disclosure
 
 **Tomimizu Sota**

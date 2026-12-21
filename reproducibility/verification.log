@@ -1,0 +1,52 @@
+{
+  "cpu": {
+    "words": 6451203499755,
+    "survivors199": 319777238375,
+    "survivors1021": 4061749888,
+    "checks": 42,
+    "seconds": "19601.8989",
+    "intervals": 805,
+    "multiples_of_360360": 223387723387723387,
+    "final_unresolved": 0
+  },
+  "gpu": {
+    "words": 552960299979,
+    "survivors199": 27409564300,
+    "survivors1021": 348120214,
+    "checks": 2,
+    "seconds": "535.59249",
+    "intervals": 69,
+    "multiples_of_360360": 19147519147519148,
+    "final_unresolved": 0
+  },
+  "all": {
+    "words": 7004163799734,
+    "survivors199": 347186802675,
+    "survivors1021": 4409870102,
+    "checks": 44,
+    "seconds": "20137.49139",
+    "intervals": 874,
+    "multiples_of_360360": 242535242535242535,
+    "final_unresolved": 0
+  },
+  "pilot": {
+    "cpu_seconds": "25.0027",
+    "gpu_seconds": "7.72231",
+    "speedup": "3.237722909336714014329909056"
+  },
+  "proof_k_counts": {
+    "15": 1,
+    "7": 31,
+    "11": 9,
+    "13": 2,
+    "14": 1
+  },
+  "sha256": {
+    "cpu_archive": "bc2b4c65d0e62940f8620a3b5f12fbab5ae86821df5dafc1ef84f9f7fdb621cf",
+    "gpu_archive": "b8e3b21145061762ef66bce746cecee636c4a6001befffec0c5299fef805da5e",
+    "cpu_source": "e334c852b0eafbfc5b0208f88e4f94833caf8bf7c18a14a103927ecc418c4676",
+    "gpu_source": "cb91409934b24621efc743e446b976fb938ce339a8a4559e3e080b2be0939d7f",
+    "gpu_runner": "3deb43ecfb79239baa95262a9c5872e7e4ae8d9a7afe9535dd112967f3a5a1d3"
+  }
+}
+PASS: 874 log/certificate pairs; 69 raw CUDA logs; pilot; all fallback certificates; no gap or duplicate interval.
